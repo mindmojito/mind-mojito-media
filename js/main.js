@@ -8,49 +8,58 @@ function toggleMobileNav() {
   document.body.style.overflow = drawer.classList.contains("open") ? "hidden" : "";
 }
 
-// ── 2. REUSABLE INFINITE AUTO-SCROLL MARQUEE (MOUSE + TOUCH SWIPE) ──
+// ── 2. SILKY COASTING INFINITE MARQUEE (LERP + TOUCH SWIPE + PIXEL-EXACT WRAP) ──
+function fillLoopItems(items, minItemWidth) {
+  if (!items.length) return [];
+  const minHalf = Math.max(window.innerWidth + 500, 1800);
+  const repeats = Math.max(1, Math.ceil(minHalf / (items.length * minItemWidth)));
+  const half = [];
+  for (let i = 0; i < repeats; i++) half.push(...items);
+  return [...half, ...half];
+}
+
 function createInfiniteMarquee({ viewport, track, prevBtn, nextBtn, direction = 1, speed = 0.045, stepPx = 360 }) {
-  let rafId = null;
-  let paused = false;
+  let targetScale = 1;
+  let currentScale = 1;
   let offset = 0;
   let nudgeRemaining = 0;
   let lastTime = performance.now();
   let lastTouchX = 0;
 
-  const updateBounds = () => {
-    const isLooping = !track.classList.contains("is-static");
-    const halfWidth = isLooping ? track.scrollWidth / 2 : 0;
-    return { isLooping, halfWidth };
+  const getHalfWidth = () => {
+    const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 26;
+    return (track.scrollWidth + gap) / 2;
   };
 
   function tick(now) {
     const dt = Math.min(now - lastTime, 48);
     lastTime = now;
 
-    const { isLooping, halfWidth } = updateBounds();
-    if (isLooping && halfWidth > 0) {
-      if (!paused) offset += direction * speed * dt;
+    currentScale += (targetScale - currentScale) * 0.085;
 
-      if (Math.abs(nudgeRemaining) > 0.5) {
-        const step = nudgeRemaining * 0.16;
+    const halfWidth = getHalfWidth();
+    if (halfWidth > 0) {
+      offset += direction * speed * currentScale * dt;
+
+      if (Math.abs(nudgeRemaining) > 0.3) {
+        const step = nudgeRemaining * 0.14;
         offset += step;
         nudgeRemaining -= step;
       }
 
-      if (offset <= -halfWidth) offset += halfWidth;
-      if (offset > 0) offset -= halfWidth;
-      track.style.transform = `translate3d(${offset}px, 0, 0)`;
-    } else {
-      track.style.transform = "none";
+      while (offset <= -halfWidth) offset += halfWidth;
+      while (offset > 0) offset -= halfWidth;
+      track.style.transform = `translateX(${offset}px)`;
     }
-    rafId = requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
-  viewport.addEventListener("mouseenter", () => { paused = true; });
-  viewport.addEventListener("mouseleave", () => { paused = false; });
+  viewport.addEventListener("mouseenter", () => { targetScale = 0; });
+  viewport.addEventListener("mouseleave", () => { targetScale = 1; });
 
   viewport.addEventListener("touchstart", (e) => {
-    paused = true;
+    targetScale = 0;
+    currentScale = 0;
     lastTouchX = e.touches[0].clientX;
   }, { passive: true });
 
@@ -60,20 +69,17 @@ function createInfiniteMarquee({ viewport, track, prevBtn, nextBtn, direction = 
     lastTouchX = x;
   }, { passive: true });
 
-  viewport.addEventListener("touchend", () => { paused = false; }, { passive: true });
+  viewport.addEventListener("touchend", () => { targetScale = 1; }, { passive: true });
 
   if (prevBtn) prevBtn.onclick = () => { nudgeRemaining += stepPx; };
   if (nextBtn) nextBtn.onclick = () => { nudgeRemaining -= stepPx; };
 
-  rafId = requestAnimationFrame(tick);
+  requestAnimationFrame(tick);
 
   return {
-    reset(isLooping) {
+    reset() {
       offset = 0;
       nudgeRemaining = 0;
-      track.classList.toggle("is-static", !isLooping);
-      if (prevBtn) prevBtn.disabled = !isLooping;
-      if (nextBtn) nextBtn.disabled = !isLooping;
     }
   };
 }
@@ -131,7 +137,7 @@ function renderServices() {
   });
 }
 
-// ── 4. RENDER OUR WORK & PHOTOSHOOTS ──
+// ── 4. RENDER OUR WORK & PHOTOSHOOTS (ALWAYS INFINITE LOOP) ──
 function renderWork(activeFilter = "all") {
   const filtersEl = document.getElementById("workFilters");
   const trackEl = document.getElementById("workTrack");
@@ -156,8 +162,7 @@ function renderWork(activeFilter = "all") {
 
   if (!isPhotosOnly) {
     const filtered = DATA.works.filter(w => activeFilter === "all" || w.category === activeFilter);
-    const shouldLoop = filtered.length >= 3;
-    const list = shouldLoop ? [...filtered, ...filtered] : filtered;
+    const list = fillLoopItems(filtered, 280);
 
     trackEl.innerHTML = list
       .map((w) => {
@@ -194,14 +199,14 @@ function renderWork(activeFilter = "all") {
         stepPx: 380
       });
     }
-    workMarqueeCtrl.reset(shouldLoop);
+    workMarqueeCtrl.reset();
     observeVideos();
   }
 }
 
 function renderPhotoshoots() {
   const trackEl = document.getElementById("shootsTrack");
-  const list = [...DATA.photoshoots, ...DATA.photoshoots];
+  const list = fillLoopItems(DATA.photoshoots, 320);
 
   trackEl.innerHTML = list
     .map((sh) => {
@@ -236,7 +241,7 @@ function renderPhotoshoots() {
       stepPx: 346
     });
   }
-  shootMarqueeCtrl.reset(true);
+  shootMarqueeCtrl.reset();
 }
 
 // ── 5. RENDER BRANDS (SEAMLESS DOG + BORDERLESS LOGOS) ──
@@ -273,7 +278,7 @@ function renderBrands() {
     .join("");
 }
 
-// ── 6. RENDER CREATORS + CLIENT QUOTE BAR ──
+// ── 6. RENDER CREATORS + CROSSFADING CLIENT QUOTE BAR ──
 function renderCreators(activeNiche = "All") {
   const filtersEl = document.getElementById("creatorFilters");
   const trackEl = document.getElementById("creatorsTrack");
@@ -287,8 +292,7 @@ function renderCreators(activeNiche = "All") {
   });
 
   const filtered = DATA.creators.filter(c => activeNiche === "All" || c.niche === activeNiche);
-  const shouldLoop = filtered.length >= 3;
-  const list = shouldLoop ? [...filtered, ...filtered] : filtered;
+  const list = fillLoopItems(filtered, 295);
 
   trackEl.innerHTML = list
     .map((c) => `
@@ -327,7 +331,7 @@ function renderCreators(activeNiche = "All") {
       stepPx: 321
     });
   }
-  creatorMarqueeCtrl.reset(shouldLoop);
+  creatorMarqueeCtrl.reset();
   observeVideos();
 }
 
@@ -340,9 +344,13 @@ function initQuoteBar() {
   };
   draw();
   setInterval(() => {
-    idx = (idx + 1) % DATA.testimonials.length;
-    draw();
-  }, 4800);
+    bar.classList.add("is-fading");
+    setTimeout(() => {
+      idx = (idx + 1) % DATA.testimonials.length;
+      draw();
+      bar.classList.remove("is-fading");
+    }, 320);
+  }, 5000);
 }
 
 // ── 7. CONTACT, WEB3FORMS, WHATSAPP & SPOTLIGHT ──
@@ -466,7 +474,7 @@ heroPortal.addEventListener("keydown", (e) => {
 });
 document.getElementById("watchShowreelBtn").addEventListener("click", () => openCaseModal("video", DATA.showreelCase));
 
-// ── 9. VIEWPORT AUTOPLAY, SCROLL PROGRESS & INSTANT MOTION ──
+// ── 9. VIEWPORT AUTOPLAY, SCROLL PROGRESS & WEIGHTED MOTION ──
 let videoObserver = null;
 function observeVideos() {
   if (videoObserver) videoObserver.disconnect();
@@ -512,7 +520,11 @@ function initMotion() {
   if (typeof Lenis !== "undefined" && typeof gsap !== "undefined") {
     gsap.registerPlugin(ScrollTrigger);
 
-    lenisInstance = new Lenis({ duration: 0.9, smoothWheel: true });
+    lenisInstance = new Lenis({
+      duration: 1.25,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
     lenisInstance.on("scroll", ScrollTrigger.update);
     gsap.ticker.add((time) => lenisInstance.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -525,8 +537,22 @@ function initMotion() {
     });
 
     gsap.fromTo("#scrollCinema",
-      { scale: 0.94 },
-      { scale: 1, scrollTrigger: { trigger: "#scrollCinema", start: "top 90%", end: "top 30%", scrub: true } }
+      { scale: 0.93, borderRadius: "28px" },
+      { scale: 1, borderRadius: "16px", scrollTrigger: { trigger: "#scrollCinema", start: "top 92%", end: "top 25%", scrub: 1 } }
+    );
+    gsap.fromTo("#scrollCinema video",
+      { yPercent: -6, scale: 1.12 },
+      { yPercent: 6, scale: 1.04, scrollTrigger: { trigger: "#scrollCinema", start: "top bottom", end: "bottom top", scrub: true } }
+    );
+
+    gsap.fromTo("#mascotCard",
+      { y: 24 },
+      { y: -24, scrollTrigger: { trigger: "#brands", start: "top bottom", end: "bottom top", scrub: 1 } }
+    );
+
+    gsap.fromTo(".contact-light-prop",
+      { y: 36, opacity: 0.6 },
+      { y: 0, opacity: 0.92, scrollTrigger: { trigger: "#contact", start: "top 90%", end: "center center", scrub: 1 } }
     );
   }
 }
