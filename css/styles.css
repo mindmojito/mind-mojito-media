@@ -244,8 +244,8 @@ video.is-playing { opacity: 1; }
 .shoot-title { font-weight: 700; font-size: 1.18rem; letter-spacing: -0.02em; }
 .shoot-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
 
-/* ── 04 // BRAND COLLABORATIONS (3 SLOW ROWS + SEAMLESS DOG) ── */
-.brands-layout { display: grid; grid-template-columns: 0.95fr 0.85fr 1.35fr; gap: 40px; align-items: center; }
+/* ── 04 // BRAND COLLABORATIONS (INTRO LEFT + 3 BRAND ROWS MIDDLE + DOG RIGHT) ── */
+.brands-layout { display: grid; grid-template-columns: 0.95fr 1.35fr 0.85fr; gap: 40px; align-items: center; }
 .stats-pair { display: flex; gap: 42px; margin: 28px 0 12px; }
 .stat-num { font-weight: 800; font-size: clamp(2.8rem, 4.4vw, 4rem); color: var(--yellow); letter-spacing: -0.04em; line-height: 1; }
 .stat-label { font-size: 0.96rem; color: var(--text-muted); margin-top: 6px; }
@@ -290,9 +290,9 @@ video.is-playing { opacity: 1; }
 .brands-marquee-stack::after { right: 0; background: linear-gradient(270deg, var(--surface) 0%, transparent 100%); }
 
 .brand-marquee-row { display: flex; width: max-content; gap: 22px; align-items: center; will-change: transform; }
-.brand-marquee-row.dir-left { animation: brandLeft 70s linear infinite; }
-.brand-marquee-row.dir-right { animation: brandRight 78s linear infinite; }
-.brand-marquee-row.dir-left-slow { animation: brandLeft 66s linear infinite; }
+.brand-marquee-row.dir-left { animation: brandLeft 44s linear infinite; }
+.brand-marquee-row.dir-right { animation: brandRight 48s linear infinite; }
+.brand-marquee-row.dir-left-slow { animation: brandLeft 42s linear infinite; }
 @keyframes brandLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes brandRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
@@ -307,7 +307,6 @@ video.is-playing { opacity: 1; }
   padding: 14px 18px;
   border-color: rgba(255, 255, 255, 0.18);
 }
-
 .brand-logo-tile img {
   max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;
 }
