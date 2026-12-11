@@ -8,6 +8,32 @@ function toggleMobileNav() {
   document.body.style.overflow = drawer.classList.contains("open") ? "hidden" : "";
 }
 
+// ── 1B. GEN-Z SERVICE TICKER (DATA-DRIVEN) ──
+function renderTicker() {
+  const track = document.getElementById("tickerTrack");
+  if (!track || !DATA.tickerServices?.length) return;
+
+  const glyphs = [
+    `<span class="ticker-glyph is-spin" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4Z"/></svg></span>`,
+    `<span class="ticker-glyph" aria-hidden="true"><svg width="18" height="16" viewBox="0 0 64 40" fill="currentColor"><path d="M25 26C20 20 11 10 6 16c-4 5 5 14 15 15z"/><path d="M31 28C31 19 27 6 33 6c6 0 4 13 4 22z"/><path d="M41 31c10-1 19-10 15-15-5-6-14 4-19 10z"/></svg></span>`,
+    `<span class="ticker-glyph" aria-hidden="true"><span class="live-dot"></span></span>`
+  ];
+
+  const items = DATA.tickerServices;
+  const renderPass = () =>
+    items
+      .map((label, i) => `
+        <span class="ticker-pill">
+          <span class="ticker-num">${String(i + 1).padStart(2, "0")}</span>
+          <span>${label}</span>
+        </span>
+        ${glyphs[i % glyphs.length]}
+      `)
+      .join("");
+
+  track.innerHTML = renderPass() + renderPass();
+}
+
 // ── 2. SILKY COASTING INFINITE MARQUEE (LERP + TOUCH SWIPE + PIXEL-EXACT WRAP) ──
 function fillLoopItems(items, minItemWidth) {
   if (!items.length) return [];
@@ -95,8 +121,8 @@ function renderServices() {
   const container = document.getElementById("servicesAccordion");
   container.innerHTML = DATA.services
     .map((s, idx) => `
-      <article class="service-row ${idx === 1 ? "is-open" : ""}">
-        <button type="button" class="service-trigger" aria-expanded="${idx === 1}">
+      <article class="service-row ${idx === 0 ? "is-open" : ""}">
+        <button type="button" class="service-trigger" aria-expanded="${idx === 0}">
           <span class="service-head-left">
             <span class="service-icon" aria-hidden="true">${s.icon}</span>
             <span class="service-name">${s.title}</span>
@@ -113,11 +139,11 @@ function renderServices() {
                 <div class="chip-row">${s.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
                 <div class="service-stat">${s.stat}</div>
               </div>
-              <div class="service-preview">
-                <img class="video-poster" src="${s.poster}" alt="${s.title}">
-                <video autoplay muted loop playsinline preload="metadata">
-                  <source src="${s.video}" type="video/mp4">
-                </video>
+              <div class="service-preview ${s.contain ? "is-contain" : ""}">
+                <img class="video-poster" src="${encodeURI(s.poster)}" alt="${s.title}">
+                ${s.video
+                  ? `<video autoplay muted loop playsinline preload="metadata"><source src="${s.video}" type="video/mp4"></video>`
+                  : ""}
               </div>
             </div>
           </div>
@@ -140,7 +166,7 @@ function renderServices() {
   });
 }
 
-// ── 4. RENDER OUR WORK & PHOTOSHOOTS (ALWAYS INFINITE LOOP) ──
+// ── 4. RENDER OUR WORK & SUCCESSFUL CAMPAIGNS (ALWAYS INFINITE LOOP) ──
 function renderWork(activeFilter = "all") {
   const filtersEl = document.getElementById("workFilters");
   const trackEl = document.getElementById("workTrack");
@@ -210,16 +236,16 @@ function renderWork(activeFilter = "all") {
 
 function renderPhotoshoots() {
   const trackEl = document.getElementById("shootsTrack");
-  const list = fillLoopItems(DATA.photoshoots, 320);
+  const list = fillLoopItems(DATA.photoshoots, 260);
 
   trackEl.innerHTML = list
     .map((sh) => {
       const origIdx = DATA.photoshoots.indexOf(sh);
       return `
-        <article class="shoot-card" data-shoot-idx="${origIdx}">
+        <article class="shoot-card ${sh.wide ? "is-wide" : ""}" data-shoot-idx="${origIdx}">
           <div class="shoot-media">
-            <img src="${sh.cover}" alt="${sh.title}">
-            <span class="watch-cue">${sh.gallery.length} Shots</span>
+            <img src="${encodeURI(sh.cover)}" alt="${sh.title}" loading="eager" decoding="async">
+            <span class="watch-cue">View Graphic</span>
           </div>
           <div>
             <h4 class="shoot-title">${sh.title}</h4>
@@ -241,8 +267,8 @@ function renderPhotoshoots() {
       prevBtn: document.getElementById("shootPrev"),
       nextBtn: document.getElementById("shootNext"),
       direction: 1,
-      speed: 0.04,
-      stepPx: 346
+      speed: 0.080,
+      stepPx: 360
     });
   }
   shootMarqueeCtrl.reset();
@@ -313,8 +339,8 @@ function renderCreators(activeNiche = "All") {
       <article class="creator-card" data-creator="${c.name}">
         <div class="creator-media">
           ${c.video
-            ? `<video autoplay muted loop playsinline preload="metadata" poster="${c.photo}"><source src="${c.video}" type="video/mp4"></video>`
-            : `<img src="${c.photo}" alt="${c.name}">`}
+            ? `<video autoplay muted loop playsinline preload="metadata" poster="${encodeURI(c.photo)}"><source src="${c.video}" type="video/mp4"></video>`
+            : `<img src="${encodeURI(c.photo)}" alt="${c.name}" loading="eager" decoding="async">`}
           <span class="niche-pill">${c.niche}</span>
         </div>
         <div>
@@ -327,7 +353,7 @@ function renderCreators(activeNiche = "All") {
 
   trackEl.querySelectorAll(".creator-card").forEach((card) => {
     card.addEventListener("click", () => {
-      document.getElementById("projectTypeSelect").value = "Influencer Marketing";
+      document.getElementById("projectTypeSelect").value = "Social Media Content Production";
       document.querySelector('#contactForm textarea[name="message"]').value =
         `Interested in collaborating with ${card.dataset.creator}.`;
       scrollToSection("#contact");
@@ -400,7 +426,6 @@ function initQuoteBar() {
 // ── 7. CONTACT, WEB3FORMS, WHATSAPP & SPOTLIGHT ──
 function setupContact() {
   const c = DATA.contact;
-  document.getElementById("web3formsKey").value = c.web3formsKey;
 
   document.getElementById("whatsappBtn").href =
     `https://wa.me/${c.whatsappNumber}?text=${encodeURIComponent(c.whatsappText)}`;
@@ -429,14 +454,27 @@ function setupContact() {
     submitBtn.disabled = true;
     statusEl.textContent = "Sending brief...";
 
+    const payload = {
+      name: form.elements.name.value,
+      email: form.elements.email.value,
+      phone: form.elements.phone.value,
+      project_type: form.elements.project_type.value,
+      message: form.elements.message.value,
+      botcheck: form.elements.botcheck.checked
+    };
+
     try {
-      const res = await fetch(form.action, { method: "POST", body: new FormData(form) });
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
       const data = await res.json();
-      if (data.success) {
+      if (res.ok && data.success) {
         statusEl.textContent = "Brief received! We'll reply within 24 hours.";
         form.reset();
       } else {
-        statusEl.textContent = "Please add your Web3Forms Access Key in js/data.js.";
+        statusEl.textContent = data.error || "Unable to send brief right now — try WhatsApp or email.";
       }
     } catch {
       statusEl.textContent = "Network error — try WhatsApp or email directly.";
@@ -453,14 +491,16 @@ function openCaseModal(type, item) {
   const infoPane = document.getElementById("caseInfoPane");
 
   if (type === "video") {
-    const posterAttr = item.poster ? `poster="${item.poster}"` : "";
+    const posterAttr = item.poster ? `poster="${encodeURI(item.poster)}"` : "";
     mediaPane.innerHTML = `<video controls autoplay playsinline ${posterAttr}><source src="${item.video}" type="video/mp4"></video>`;
   } else {
     mediaPane.innerHTML = `
-      <img src="${item.gallery[0]}" id="activeGalleryImg" alt="${item.title}">
-      <div class="gallery-thumbs">
-        ${item.gallery.map((src, i) => `<img src="${src}" class="${i === 0 ? "active" : ""}" data-src="${src}" alt="Shoot frame">`).join("")}
-      </div>
+      <img src="${encodeURI(item.gallery[0])}" id="activeGalleryImg" alt="${item.title}">
+      ${item.gallery.length > 1
+        ? `<div class="gallery-thumbs">
+             ${item.gallery.map((src, i) => `<img src="${encodeURI(src)}" class="${i === 0 ? "active" : ""}" data-src="${encodeURI(src)}" alt="Campaign frame">`).join("")}
+           </div>`
+        : ""}
     `;
     mediaPane.querySelectorAll(".gallery-thumbs img").forEach((thumb) => {
       thumb.addEventListener("click", () => {
@@ -483,7 +523,7 @@ function openCaseModal(type, item) {
   document.getElementById("bookSimilarBtn").addEventListener("click", () => {
     closeCaseModal();
     document.getElementById("projectTypeSelect").value =
-      type === "photo" ? "Editorial Photoshoot" : "4K Video Production & Studio";
+      type === "photo" ? "Branded Ads & Campaigns" : "Live Events & Concert Production";
     document.querySelector('#contactForm textarea[name="message"]').value =
       `We'd like to create a project similar to "${item.title}".`;
     scrollToSection("#contact");
@@ -509,15 +549,20 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+function handleShowreelTrigger() {
+  if (DATA.showreelCase.video) openCaseModal("video", DATA.showreelCase);
+  else scrollToSection("#work");
+}
+
 const heroPortal = document.getElementById("heroPortal");
-heroPortal.addEventListener("click", () => openCaseModal("video", DATA.showreelCase));
+heroPortal.addEventListener("click", handleShowreelTrigger);
 heroPortal.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
     e.preventDefault();
-    openCaseModal("video", DATA.showreelCase);
+    handleShowreelTrigger();
   }
 });
-document.getElementById("watchShowreelBtn").addEventListener("click", () => openCaseModal("video", DATA.showreelCase));
+document.getElementById("watchShowreelBtn").addEventListener("click", handleShowreelTrigger);
 
 // ── 9. VIEWPORT AUTOPLAY (SAFARI-SAFE), SCROLL PROGRESS & WEIGHTED MOTION ──
 let videoObserver = null;
@@ -613,6 +658,7 @@ function initMotion() {
 }
 
 // ── BOOT ──
+renderTicker();
 renderServices();
 renderWork();
 renderPhotoshoots();
