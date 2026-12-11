@@ -1,78 +1,112 @@
 window.MIND_MOJITO_DATA = {
+  // Showreel modal (leave video "" while poster/reel is pending)
   showreelCase: {
     client: "MIND MOJITO MEDIA",
     title: "2026 Agency Master Showreel",
-    brief: "A rapid-fire highlight reel spanning arena tours, 4K broadcast podcasts, commercial DVCs, and cultural IPs.",
-    scope: "4K Multi-Cam · Arena Soundboard · DaVinci Color · Motion Design",
+    brief: "Branded campaigns, live arena tours, 4K broadcast podcasts, and original digital IPs.",
+    scope: "Branded Ads · Social Production · Live Concerts · Podcasts · Digital IPs",
     metrics: "120M+ Cumulative Views · 45+ Campaigns",
-    poster: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&auto=format&fit=crop&q=80",
-    video: "https://assets.mixkit.co/videos/preview/mixkit-concert-crowd-raising-hands-under-colorful-stage-lights-42589-large.mp4"
+    poster: "",
+    video: ""
   },
 
+  // Easily edit, add, or reorder these 10 Gen-Z strip services anytime
+  tickerServices: [
+    "BRANDED ADS",
+    "CINEMA PRODUCTION",
+    "POST-PRODUCTION",
+    "SOCIAL CONTENT",
+    "VIRAL REELS & SHORTS",
+    "INFLUENCER CAMPAIGNS",
+    "4K PODCASTS",
+    "ORIGINAL DIGITAL IPS",
+    "LIVE CONCERTS",
+    "CREATIVE DIRECTION"
+  ],
+
+  // Replace descriptions/bullets with your exact doc & Digital IPs copy anytime
   services: [
     {
-      title: "Influencer Marketing",
-      tag: "CREATOR CAMPAIGNS",
-      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>',
-      desc: "Full-funnel creator campaigns engineered for cultural relevance, authentic storytelling, and measurable ROI across India's top social ecosystems.",
+      title: "Branded Ads & Campaigns",
+      tag: "AD FILMS & DVCs",
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+      desc: "High-impact digital commercials, brand films, and 360-degree launch campaigns crafted to make audiences stop, watch, and remember.",
       bullets: [
-        "Strategic macro, micro & regional creator casting and vetting",
-        "High-hook scripting, creative direction, and campaign production",
-        "Paid whitelisting, reels amplification & trend-jacking sprints",
-        "Comprehensive live attribution and campaign performance reporting"
+        "Concept development, scriptwriting & creative direction",
+        "Commercial ad films (DVCs), product launches & festive campaigns",
+        "Cinema camera production, lighting & DaVinci color grading",
+        "Multi-ratio master deliverables built for YouTube, OTT & Meta"
       ],
-      chips: ["Creator Casting", "Reels Amplification", "ROI Reporting"],
-      stat: "120M+ CAMPAIGN VIEWS",
-      poster: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800&auto=format&fit=crop&q=80",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-fashion-model-posing-in-neon-lights-41712-large.mp4"
+      chips: ["Ad Films", "Brand Campaigns", "360° Rollout"],
+      stat: "45+ MARQUEE CAMPAIGNS",
+      contain: true,
+      poster: "assets/images/photoshoots/JS Solitaire_ The Art of Precision.webp",
+      video: ""
+    },
+    {
+      title: "Social Media Content Production",
+      tag: "REELS & DIGITAL",
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></svg>',
+      desc: "Scroll-stopping social content built for Indian digital culture—combining creator storytelling, sharp post-production, and fast-turnaround sprints.",
+      bullets: [
+        "Platform-native Reels, Shorts & vertical storytelling formats",
+        "Influencer-integrated campaigns, seeding & creator collaborations",
+        "Dynamic editing, motion graphics & retention-first pacing",
+        "Always-on monthly content calendars & performance shoots"
+      ],
+      chips: ["Viral Reels", "Creator Collabs", "Post-Production"],
+      stat: "120M+ ORGANIC VIEWS",
+      contain: true,
+      poster: "assets/images/photoshoots/India’s Biggest Gemstone Store.webp",
+      video: ""
+    },
+    {
+      title: "Live Events & Concert Production",
+      tag: "ARENA & FESTIVALS",
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+      desc: "Full-scale live entertainment coverage capturing the scale, crowd energy, and artist magic across arenas, tours, and brand activations.",
+      bullets: [
+        "Multi-cam 4K arena concert & festival coverage",
+        "Same-night artist reels & rapid 24-hour hero aftermovies",
+        "Backstage storytelling, soundboard mastering & FPV drone capture",
+        "On-ground brand activations & experiential launch documentation"
+      ],
+      chips: ["Arena Tours", "Aftermovies", "Festival Coverage"],
+      stat: "150+ LIVE SHOWS",
+      poster: "assets/images/photoshoots/The Burrah Project 3.0 Festival Poster.webp",
+      video: ""
+    },
+    {
+      title: "Podcast Production",
+      tag: "4K BROADCAST STUDIO",
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
+      desc: "End-to-end video podcast production delivering studio-grade sound, multi-camera cinema framing, and viral short-form distribution.",
+      bullets: [
+        "Turnkey set design, cinema lighting & acoustic engineering",
+        "3-angle 4K multi-cam recording with Shure broadcast audio chains",
+        "Long-form YouTube episode packaging & high-CTR thumbnails",
+        "Algorithmic vertical cutdowns (Reels & Shorts) for maximum reach"
+      ],
+      chips: ["4K Multi-Cam", "Studio Sets", "Shorts Engine"],
+      stat: "200+ EPISODES PRODUCED",
+      poster: "assets/images/photoshoots/Sadhguru and Dattatreya_ Divine Dialogue.webp",
+      video: ""
     },
     {
       title: "Digital IPs",
       tag: "ORIGINAL SHOWS",
-      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>',
-      desc: "Original, culture-defining shows and repeatable formats built for deep brand recall, organic discovery, and loyal community growth.",
+      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>',
+      desc: "Original, repeatable show formats and brand-owned intellectual properties engineered for deep audience affinity and sustained organic growth.",
       bullets: [
-        "Creator-led flagship podcasts, talk shows & cultural docu-series",
-        "Brand-owned YouTube & OTT episodic series architecture",
-        "Multi-platform Shorts & Reels cutdown distribution engine",
-        "Long-term audience retention & community monetization loops"
+        "Proprietary show ideation, format architecture & pilot production",
+        "Creator-led docu-series, talk shows & cultural storytelling IPs",
+        "Brand-sponsored IP integrations with built-in audience trust",
+        "Multi-season YouTube, audio & social distribution roadmaps"
       ],
-      chips: ["Flagship Podcasts", "Brand Series", "Shorts Engine"],
+      chips: ["Original Formats", "Brand IPs", "Episodic Series"],
       stat: "40M+ IP VIEWS",
-      poster: "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?w=800&auto=format&fit=crop&q=80",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-young-man-talking-in-front-of-a-microphone-in-a-studio-41121-large.mp4"
-    },
-    {
-      title: "Talent Management",
-      tag: "120+ ROSTER",
-      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-      desc: "Exclusively representing India's powerhouse digital talent with strategic career architecture, faster turnarounds, and studio backing.",
-      bullets: [
-        "120+ exclusive creators across comedy, tech, fashion, music & lifestyle",
-        "Long-term brand retainers, licensing & category-exclusive deals",
-        "In-house studio, scripting, and production support for every creator",
-        "Direct agency-to-brand alignment for zero-friction campaign execution"
-      ],
-      chips: ["120+ Exclusive Roster", "Brand Retainers", "IP Co-Creation"],
-      stat: "120+ EXCLUSIVE TALENT",
-      poster: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=800&auto=format&fit=crop&q=80",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-dancer-performing-hip-hop-on-a-rooftop-41628-large.mp4"
-    },
-    {
-      title: "Video Production & Studios",
-      tag: "4K STUDIO & STILLS",
-      icon: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>',
-      desc: "Full-service creative production house delivering cinema-grade ad films, arena concert coverage, editorial photoshoots, and 4K broadcasts.",
-      bullets: [
-        "Turnkey 4K multi-cam podcast studios & broadcast set design",
-        "High-voltage arena concert aftermovies & live festival coverage",
-        "Commercial DVCs, OTT ad films & editorial fashion photoshoots",
-        "In-house DaVinci color grading, 5.1 sound design & 3D VFX"
-      ],
-      chips: ["4K Multi-Cam Studios", "Photoshoots", "DaVinci & VFX"],
-      stat: "200+ STUDIO EPISODES",
-      poster: "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=800&auto=format&fit=crop&q=80",
-      video: "https://assets.mixkit.co/videos/preview/mixkit-athlete-running-on-an-athletics-track-at-sunset-41619-large.mp4"
+      poster: "assets/images/photoshoots/Beyond Boundary_ Invest in Viru’s Startup.webp",
+      video: ""
     }
   ],
 
@@ -81,7 +115,7 @@ window.MIND_MOJITO_DATA = {
     { key: "concerts", label: "Concerts" },
     { key: "podcasts", label: "Podcasts" },
     { key: "commercials", label: "Commercials" },
-    { key: "photoshoots", label: "Photoshoots" }
+    { key: "photoshoots", label: "Campaigns" }
   ],
 
   works: [
@@ -155,53 +189,334 @@ window.MIND_MOJITO_DATA = {
 
   photoshoots: [
     {
-      client: "Noir Streetwear",
-      title: "Noir Autumn Lookbook",
-      metrics: "42 Editorial Frames · Mumbai",
-      brief: "High-fashion streetwear campaign shot in Mumbai with sculptural studio lighting for e-commerce, billboards, and print.",
-      scope: "Medium Format Digital · Profoto Studio Rig · High-End Retouching",
-      cover: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=900&auto=format&fit=crop&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=1200&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=1200&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=1200&auto=format&fit=crop&q=85"
-      ]
+      client: "Punjabi Fever IP",
+      title: "The Burrah Project 3.0",
+      metrics: "Live Festival · 16:9 Key Visual",
+      brief: "Headline Punjabi music & food festival campaign visual featuring Ammy Virk and Garry Sandhu.",
+      scope: "Festival Identity · Key Visual · Stage & Digital Creatives",
+      wide: true,
+      cover: "assets/images/photoshoots/The Burrah Project 3.0 Festival Poster.webp",
+      gallery: ["assets/images/photoshoots/The Burrah Project 3.0 Festival Poster.webp"]
     },
     {
-      client: "Arena Live IP",
-      title: "Headliner Concert Stills",
-      metrics: "68 Press Shots · Live Stage",
-      brief: "Official press and artist tour gallery capturing pyrotechnics, crowd energy, and backstage portraits.",
-      scope: "Low-Light Prime Lenses · Same-Night Press Delivery",
-      cover: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=900&auto=format&fit=crop&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=1200&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?w=1200&auto=format&fit=crop&q=85"
-      ]
+      client: "DAAWAT",
+      title: "Biryani Champions League",
+      metrics: "National Campaign · Poster",
+      brief: "High-energy culinary championship poster crafted for nationwide social & outdoor amplification.",
+      scope: "Campaign Key Visual · Social Posters · Brand Launch",
+      wide: false,
+      cover: "assets/images/photoshoots/Daawat Biryani Champions League Poster.webp",
+      gallery: ["assets/images/photoshoots/Daawat Biryani Champions League Poster.webp"]
     },
     {
-      client: "Aura Luxury",
-      title: "Aura Chronograph Macro",
-      metrics: "24 Product Stills · Studio",
-      brief: "Crisp macro luxury product photography designed for D2C launch pages and print campaigns.",
-      scope: "Macro Glass · Reflective Tabletop Rig · Color Calibration",
-      cover: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=900&auto=format&fit=crop&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=1200&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?w=1200&auto=format&fit=crop&q=85"
-      ]
+      client: "Beyond The Boundary",
+      title: "Invest in Viru’s Startup",
+      metrics: "Digital IP · YouTube Thumbnail",
+      brief: "High-CTR YouTube thumbnail and episode packaging built around Virender Sehwag’s founder insights.",
+      scope: "Thumbnail Packaging · Art Direction · YouTube Growth",
+      wide: true,
+      cover: "assets/images/photoshoots/Beyond Boundary_ Invest in Viru’s Startup.webp",
+      gallery: ["assets/images/photoshoots/Beyond Boundary_ Invest in Viru’s Startup.webp"]
     },
     {
-      client: "Studio Sessions",
-      title: "Podcast & Cinema BTS",
-      metrics: "35 BTS Frames · Delhi Studio",
-      brief: "Authentic behind-the-scenes photography capturing broadcast podcast rigs and commercial film sets.",
-      scope: "Documentary Stills · Creator Portraits · Social Teasers",
-      cover: "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=900&auto=format&fit=crop&q=85",
-      gallery: [
-        "https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?w=1200&auto=format&fit=crop&q=85",
-        "https://images.unsplash.com/photo-1485846234645-a62644f84728?w=1200&auto=format&fit=crop&q=85"
-      ]
+      client: "Live Arena Tour",
+      title: "Sonu Nigam India Tour",
+      metrics: "Concert Tour · Key Visual",
+      brief: "Signature arena concert poster designed for digital ticketing, outdoor billboards, and reel promos.",
+      scope: "Tour Branding · Key Visual · Print & Social Rollout",
+      wide: false,
+      cover: "assets/images/photoshoots/Sonu Nigam India Tour Poster.webp",
+      gallery: ["assets/images/photoshoots/Sonu Nigam India Tour Poster.webp"]
+    },
+    {
+      client: "Digital IP",
+      title: "Sadhguru × Dattatreya Dialogue",
+      metrics: "Podcast IP · 16:9 Visual",
+      brief: "Editorial dialogue thumbnail engineered for organic discovery and long-form cultural conversations.",
+      scope: "Podcast Packaging · Visual Storytelling · Social Cutdowns",
+      wide: true,
+      cover: "assets/images/photoshoots/Sadhguru and Dattatreya_ Divine Dialogue.webp",
+      gallery: ["assets/images/photoshoots/Sadhguru and Dattatreya_ Divine Dialogue.webp"]
+    },
+    {
+      client: "Chupa Chups",
+      title: "Stage Performance & Crowd",
+      metrics: "Brand Activation · Visual",
+      brief: "Vibrant on-ground youth concert activation photography and festival stage creative for Chupa Chups.",
+      scope: "Event Photography · Brand Activation · Youth Culture",
+      wide: false,
+      cover: "assets/images/photoshoots/Vibrant Chupa Chups Stage Performance.webp",
+      gallery: ["assets/images/photoshoots/Vibrant Chupa Chups Stage Performance.webp"]
+    },
+    {
+      client: "Food & Culture IP",
+      title: "Purani Dilli Food Heaven",
+      metrics: "Original IP · Thumbnail",
+      brief: "Hyper-vibrant culinary documentary thumbnail highlighting Old Delhi’s iconic street food trail.",
+      scope: "Creative Direction · Thumbnail Design · Retention Packaging",
+      wide: true,
+      cover: "assets/images/photoshoots/Purani Dilli Food Heaven thumbnail.webp",
+      gallery: ["assets/images/photoshoots/Purani Dilli Food Heaven thumbnail.webp"]
+    },
+    {
+      client: "Live Arena Tour",
+      title: "Michael Learns to Rock Tour",
+      metrics: "India Tour · Poster",
+      brief: "Official promotional tour poster for Michael Learns to Rock’s multi-city India live tour.",
+      scope: "Concert Key Visual · Tour Branding · Digital Promo",
+      wide: false,
+      cover: "assets/images/photoshoots/Michael Learns to Rock India Tour Poster.webp",
+      gallery: ["assets/images/photoshoots/Michael Learns to Rock India Tour Poster.webp"]
+    },
+    {
+      client: "Humans of EV",
+      title: "India’s EV Charging Future",
+      metrics: "Docu-Series · 16:9 Visual",
+      brief: "Editorial video thumbnail unpacking India’s fast-growing electric mobility and charging ecosystem.",
+      scope: "Series Branding · Episode Packaging · Documentary Visuals",
+      wide: true,
+      cover: "assets/images/photoshoots/India’s EV Charging Future.webp",
+      gallery: ["assets/images/photoshoots/India’s EV Charging Future.webp"]
+    },
+    {
+      client: "Crafting Bharat",
+      title: "Business Conclave 2026",
+      metrics: "Flagship IP · Poster",
+      brief: "Executive summit visual identity showcasing India’s founder and investor ecosystem.",
+      scope: "Summit Identity · Stage Visuals · Speaker Creatives",
+      wide: false,
+      cover: "assets/images/photoshoots/Crafting Bharat Business Conclave 2026.webp",
+      gallery: ["assets/images/photoshoots/Crafting Bharat Business Conclave 2026.webp"]
+    },
+    {
+      client: "Crafting Bharat × Pernod Ricard",
+      title: "India Goes Premium",
+      metrics: "Executive Feature · 16:9",
+      brief: "Leadership spotlight creative highlighting premiumization trends across Indian consumer markets.",
+      scope: "Executive Feature · Key Visual · B2B Storytelling",
+      wide: true,
+      cover: "assets/images/photoshoots/India Goes Premium_ Pernod Ricard’s Winning Mantra-2.webp",
+      gallery: ["assets/images/photoshoots/India Goes Premium_ Pernod Ricard’s Winning Mantra-2.webp"]
+    },
+    {
+      client: "Shiv Parvati Gemstones",
+      title: "Dhanteras Celebration",
+      metrics: "Festive Campaign · Visual",
+      brief: "Luxury festive creative designed for high-trust jewellery storytelling and seasonal conversions.",
+      scope: "Luxury Art Direction · Festive Campaign · Social Creatives",
+      wide: false,
+      cover: "assets/images/photoshoots/Shiv Parvati Gemstones Dhanteras Celebration.webp",
+      gallery: ["assets/images/photoshoots/Shiv Parvati Gemstones Dhanteras Celebration.webp"]
+    },
+    {
+      client: "Crafting Bharat",
+      title: "Empowering Bharat’s Builders",
+      metrics: "Brand Campaign · 16:9",
+      brief: "Flagship campaign creative celebrating founders building next-generation Indian enterprises.",
+      scope: "IP Creative · Brand Positioning · Digital Rollout",
+      wide: true,
+      cover: "assets/images/photoshoots/Empowering Bharat’s Builders.webp",
+      gallery: ["assets/images/photoshoots/Empowering Bharat’s Builders.webp"]
+    },
+    {
+      client: "DT Zone",
+      title: "PlayStation Date Experience",
+      metrics: "Lifestyle Shoot · Vertical",
+      brief: "Playful youth-lifestyle visual blending gaming culture with interactive retail storytelling.",
+      scope: "Creative Shoot · Lifestyle Styling · Social Reels Cover",
+      wide: false,
+      cover: "assets/images/photoshoots/PlayStation Date at DT Zone.webp",
+      gallery: ["assets/images/photoshoots/PlayStation Date at DT Zone.webp"]
+    },
+    {
+      client: "EduTalk",
+      title: "Online vs Offline Degrees",
+      metrics: "Education IP · 16:9",
+      brief: "High-clarity comparison thumbnail built to spark student debates and YouTube search clicks.",
+      scope: "Episode Packaging · Graphic Design · Creator IP",
+      wide: true,
+      cover: "assets/images/photoshoots/Learning Reimagined_ Online vs Offline Degrees.webp",
+      gallery: ["assets/images/photoshoots/Learning Reimagined_ Online vs Offline Degrees.webp"]
+    },
+    {
+      client: "JS Solitaire",
+      title: "The Art of Precision",
+      metrics: "Luxury Editorial · Poster",
+      brief: "Minimalist diamond craftsmanship creative crafted for luxury jewellery positioning.",
+      scope: "Editorial Styling · Luxury Typography · Product Showcase",
+      wide: false,
+      cover: "assets/images/photoshoots/JS Solitaire_ The Art of Precision.webp",
+      gallery: ["assets/images/photoshoots/JS Solitaire_ The Art of Precision.webp"]
+    },
+    {
+      client: "EduTalk",
+      title: "Learning Reimagined: Beyond Toppers",
+      metrics: "Education IP · 16:9",
+      brief: "Editorial conversation thumbnail spotlighting real-world skills beyond academic ranks.",
+      scope: "Thumbnail Design · Visual Hook · Digital Series",
+      wide: true,
+      cover: "assets/images/photoshoots/Learning Reimagined_ Beyond Toppers.webp",
+      gallery: ["assets/images/photoshoots/Learning Reimagined_ Beyond Toppers.webp"]
+    },
+    {
+      client: "DAAWAT",
+      title: "Biryani Champions League Indore",
+      metrics: "City Edition · 2025",
+      brief: "Regional city-edition campaign poster bringing the live food festival excitement to Indore.",
+      scope: "Regional Campaign · Event Visuals · Social Amplification",
+      wide: false,
+      cover: "assets/images/photoshoots/Daawat Biryani Champions League Indore 2025.webp",
+      gallery: ["assets/images/photoshoots/Daawat Biryani Champions League Indore 2025.webp"]
+    },
+    {
+      client: "Crafting Bharat",
+      title: "Startup Branding Showcase",
+      metrics: "Conclave Deck · 16:9",
+      brief: "Stage and digital showcase graphic highlighting brand growth stories from Crafting Bharat.",
+      scope: "Event Graphics · Brand Storytelling · Keynote Visual",
+      wide: true,
+      cover: "assets/images/photoshoots/Crafting Bharat Startup Branding Slide.webp",
+      gallery: ["assets/images/photoshoots/Crafting Bharat Startup Branding Slide.webp"]
+    },
+    {
+      client: "Sonu Nigam Live",
+      title: "Deewana Tera India Tour",
+      metrics: "Tour Edition · Visual",
+      brief: "Iconic concert visual celebrating Sonu Nigam’s live tour across major Indian arenas.",
+      scope: "Tour Creative · Artist Key Visual · Digital Campaign",
+      wide: false,
+      cover: "assets/images/photoshoots/Deewana Tera_ India Tour.webp",
+      gallery: ["assets/images/photoshoots/Deewana Tera_ India Tour.webp"]
+    },
+    {
+      client: "Career Edge",
+      title: "Climb the Career Ladder",
+      metrics: "Digital Series · 16:9",
+      brief: "Bold career-growth visual designed for high-retention educational reels and YouTube episodes.",
+      scope: "Series Identity · Thumbnail Packaging · Motion Graphics",
+      wide: true,
+      cover: "assets/images/photoshoots/Career Edge_ Climb the Ladder.webp",
+      gallery: ["assets/images/photoshoots/Career Edge_ Climb the Ladder.webp"]
+    },
+    {
+      client: "Chupa Chups",
+      title: "Candy Delight Activation",
+      metrics: "Experiential Shoot · Visual",
+      brief: "Color-popping experiential campaign creative capturing youth engagement on the festival floor.",
+      scope: "Brand Activation · Photography · Social Storytelling",
+      wide: false,
+      cover: "assets/images/photoshoots/Candy Delight at Chupa Chups.webp",
+      gallery: ["assets/images/photoshoots/Candy Delight at Chupa Chups.webp"]
+    },
+    {
+      client: "Healthcare IP",
+      title: "Decoding Resistant Hypertension",
+      metrics: "Medical Podcast · 16:9",
+      brief: "Clean, authoritative podcast thumbnail built for specialist medical conversations.",
+      scope: "Medical IP Packaging · Studio Shoot · Digital Distribution",
+      wide: true,
+      cover: "assets/images/photoshoots/Decoding Resistant Hypertension.webp",
+      gallery: ["assets/images/photoshoots/Decoding Resistant Hypertension.webp"]
+    },
+    {
+      client: "Live Arena Tour",
+      title: "Michael Learns to Rock 2026",
+      metrics: "Concert Key Visual · 2026",
+      brief: "Updated 2026 live tour artwork engineered for social countdowns and ticket drops.",
+      scope: "Tour Visual · Artist Feature · Performance Marketing",
+      wide: false,
+      cover: "assets/images/photoshoots/Michael Learns to Rock India Tour 2026.webp",
+      gallery: ["assets/images/photoshoots/Michael Learns to Rock India Tour 2026.webp"]
+    },
+    {
+      client: "Fever Shortcast",
+      title: "Shortcast Creator Collage",
+      metrics: "Audio-Visual IP · 16:9",
+      brief: "Vibrant creator collage artwork introducing Fever’s fast-paced shortcast format.",
+      scope: "IP Launch · Creator Collage · Cross-Platform Visual",
+      wide: true,
+      cover: "assets/images/photoshoots/Colourful Shortcast Icon Collage.webp",
+      gallery: ["assets/images/photoshoots/Colourful Shortcast Icon Collage.webp"]
+    },
+    {
+      client: "Live Concert",
+      title: "Sufi Maestro Live · Jalandhar",
+      metrics: "Live Concert · Poster",
+      brief: "Soulful evening concert key visual created for regional live entertainment promotions.",
+      scope: "Concert Poster · Regional Promo · Ticketing Creative",
+      wide: false,
+      cover: "assets/images/photoshoots/Sufi Maestro Live in Jalandhar.webp",
+      gallery: ["assets/images/photoshoots/Sufi Maestro Live in Jalandhar.webp"]
+    },
+    {
+      client: "DT Zone",
+      title: "Diwali PlayStation Celebration",
+      metrics: "Festive Campaign · Visual",
+      brief: "Festive creator collaboration shoot blending Diwali warmth with next-gen console gaming.",
+      scope: "Festive Shoot · Creator Integration · Store Launch",
+      wide: false,
+      cover: "assets/images/photoshoots/Diwali PlayStation Celebration Duo.webp",
+      gallery: ["assets/images/photoshoots/Diwali PlayStation Celebration Duo.webp"]
+    },
+    {
+      client: "Shiv Parvati Gemstones",
+      title: "India’s Biggest Gemstone Store",
+      metrics: "Brand Showcase · Poster",
+      brief: "Scale-driven retail showcase visual positioning Shiv Parvati as India’s premier gemstone destination.",
+      scope: "Retail Campaign · Brand Positioning · Visual Design",
+      wide: false,
+      cover: "assets/images/photoshoots/India’s Biggest Gemstone Store.webp",
+      gallery: ["assets/images/photoshoots/India’s Biggest Gemstone Store.webp"]
+    },
+    {
+      client: "Crafting Bharat",
+      title: "Conclave Countdown Series",
+      metrics: "Event Launch · Visual",
+      brief: "Countdown social series driving pre-event registrations for the Business Conclave.",
+      scope: "Countdown Creatives · Event Marketing · LinkedIn & IG",
+      wide: false,
+      cover: "assets/images/photoshoots/Crafting Bharat_ Business Conclave Countdown.webp",
+      gallery: ["assets/images/photoshoots/Crafting Bharat_ Business Conclave Countdown.webp"]
+    },
+    {
+      client: "Retail & FMCG",
+      title: "Building Brands in the Grocery Aisle",
+      metrics: "Founder Story · Vertical",
+      brief: "Vertical storytelling cover unpacking how modern D2C brands win shelf space across India.",
+      scope: "Reel Cover · Founder Storytelling · Editorial Design",
+      wide: false,
+      cover: "assets/images/photoshoots/Building Brands in the Grocery Aisle.webp",
+      gallery: ["assets/images/photoshoots/Building Brands in the Grocery Aisle.webp"]
+    },
+    {
+      client: "Shiv Parvati Gemstones",
+      title: "Golden Pukhraj Diwali",
+      metrics: "Luxury Festive · Visual",
+      brief: "Warm festive gemstone showcase built around auspicious Diwali gifting.",
+      scope: "Product Styling · Festive Visual · Performance Ad",
+      wide: false,
+      cover: "assets/images/photoshoots/Golden Pukhraj Diwali Celebration.webp",
+      gallery: ["assets/images/photoshoots/Golden Pukhraj Diwali Celebration.webp"]
+    },
+    {
+      client: "Shiv Parvati Gemstones",
+      title: "Jewellery Consultation Portrait",
+      metrics: "In-Store Shoot · Portrait",
+      brief: "Authentic customer trust and luxury consultation portrait captured in-store.",
+      scope: "Portrait Photography · Brand Trust · Store Story",
+      wide: false,
+      cover: "assets/images/photoshoots/Elegant Jewellery Consultation Portrait.webp",
+      gallery: ["assets/images/photoshoots/Elegant Jewellery Consultation Portrait.webp"]
+    },
+    {
+      client: "FreshTerra",
+      title: "Fresh Market Launch",
+      metrics: "Retail Launch · Visual",
+      brief: "Crisp retail launch key visual showcasing FreshTerra’s storefront experience.",
+      scope: "Launch Photography · Retail Branding · Social Rollout",
+      wide: false,
+      cover: "assets/images/photoshoots/FreshTerra Fresh Market Entrance.webp",
+      gallery: ["assets/images/photoshoots/FreshTerra Fresh Market Entrance.webp"]
     }
   ],
 
@@ -247,14 +562,16 @@ window.MIND_MOJITO_DATA = {
     ]
   ],
 
-  creatorNiches: ["All", "Fashion", "Tech", "Comedy", "Travel", "Fitness"],
+  creatorNiches: ["All", "Podcasts", "Entertainment", "Comedy", "Lifestyle"],
 
   creators: [
-    { name: "Karan Malhotra", niche: "Fashion", city: "Mumbai", reach: "2.4M IG • 1.4M YT", video: "", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&auto=format&fit=crop&q=80" },
-    { name: "Shreya Sen", niche: "Tech", city: "Delhi", reach: "1.2M IG • 1.9M YT", video: "", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=600&auto=format&fit=crop&q=80" },
-    { name: "Aarav Singhania", niche: "Comedy", city: "Mumbai", reach: "3.1M IG • 2.2M YT", video: "", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=600&auto=format&fit=crop&q=80" },
-    { name: "Pooja Nambiar", niche: "Travel", city: "Bangalore", reach: "4.0M IG • 3.4M YT", video: "", photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=600&auto=format&fit=crop&q=80" },
-    { name: "Siddharth Roy", niche: "Fitness", city: "Delhi", reach: "1.9M IG • 1.1M YT", video: "", photo: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=600&auto=format&fit=crop&q=80" }
+    { name: "Rahul Makin", niche: "Entertainment", city: "Delhi", reach: "450K IG • 220K YT", video: "", photo: "assets/images/influencers/Rahul Makin.webp" },
+    { name: "Riddhi Bahal", niche: "Lifestyle", city: "Delhi", reach: "320K IG • 140K YT", video: "", photo: "assets/images/influencers/Riddhi Bahal.webp" },
+    { name: "RJ Kamby", niche: "Comedy", city: "Chandigarh", reach: "510K IG • 290K YT", video: "", photo: "assets/images/influencers/Rj Kamby.webp" },
+    { name: "RJ Kavneet Sandhu", niche: "Podcasts", city: "Delhi", reach: "280K IG • 190K YT", video: "", photo: "assets/images/influencers/Rj Kavneet Sandhu.webp" },
+    { name: "RJ Sharat Bhattatiripad", niche: "Entertainment", city: "Bangalore", reach: "390K IG • 160K YT", video: "", photo: "assets/images/influencers/Rj Sharat Bhattatiripad.webp" },
+    { name: "RJ Vishesh", niche: "Comedy", city: "Mumbai", reach: "610K IG • 340K YT", video: "", photo: "assets/images/influencers/Rj Vishesh.webp" },
+    { name: "Vivek Sanil", niche: "Podcasts", city: "Delhi", reach: "480K IG • 310K YT", video: "", photo: "assets/images/influencers/Vivek Sanil.webp" }
   ],
 
   testimonials: [
@@ -277,10 +594,9 @@ window.MIND_MOJITO_DATA = {
   ],
 
   contact: {
-    web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY_HERE",
-    whatsappNumber: "919315061880",
+    whatsappNumber: "918860801953",
     whatsappText: "Hey Mind Mojito team! We have a project brewing.",
-    email: "hello@mindmojito.media",
+    email: "sagar@mindmojito.media",
     socials: [
       { name: "Instagram", url: "https://instagram.com/mindmojito.media", icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>' },
       { name: "YouTube", url: "https://youtube.com/@MindMojitoMedia", icon: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>' },

@@ -5,6 +5,7 @@
 # Secrets (If you ever add them in the future)
 .env
 .env*
+.env.local
 
 # Large Video Renders (Keeps raw footage off GitHub)
 *.mp4
