@@ -54,8 +54,10 @@ function createInfiniteMarquee({ viewport, track, prevBtn, nextBtn, direction = 
     requestAnimationFrame(tick);
   }
 
-  viewport.addEventListener("mouseenter", () => { targetScale = 0; });
-  viewport.addEventListener("mouseleave", () => { targetScale = 1; });
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    viewport.addEventListener("mouseenter", () => { targetScale = 0; });
+    viewport.addEventListener("mouseleave", () => { targetScale = 1; });
+  }
 
   viewport.addEventListener("touchstart", (e) => {
     targetScale = 0;
@@ -88,72 +90,57 @@ let workMarqueeCtrl = null;
 let shootMarqueeCtrl = null;
 let creatorMarqueeCtrl = null;
 
-// ── 3. RENDER SERVICES (DESKTOP HOVER + CLEAN MOBILE TAP-TO-TOGGLE) ──
+// ── 3. RENDER SERVICES (DESKTOP HOVER + MOBILE TAP SAFE) ──
 function renderServices() {
   const container = document.getElementById("servicesAccordion");
-  const isTouchOnly = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
   container.innerHTML = DATA.services
-    .map((s, idx) => {
-      const startOpen = !isTouchOnly && idx === 1;
-      return `
-        <article class="service-row ${startOpen ? "is-open" : ""}">
-          <button type="button" class="service-trigger" aria-expanded="${startOpen}">
-            <span class="service-head-left">
-              <span class="service-icon" aria-hidden="true">${s.icon}</span>
-              <span class="service-name">${s.title}</span>
-              <span class="service-tag">${s.tag}</span>
-            </span>
-            <span class="service-arrow">↗</span>
-          </button>
-          <div class="service-panel">
-            <div class="service-panel-inner">
-              <div class="service-body">
-                <div>
-                  <p class="service-desc">${s.desc}</p>
-                  <ul class="service-bullets">${s.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
-                  <div class="chip-row">${s.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
-                  <div class="service-stat">${s.stat}</div>
-                </div>
-                <div class="service-preview">
-                  <img class="video-poster" src="${s.poster}" alt="${s.title}">
-                  <video autoplay muted loop playsinline preload="metadata">
-                    <source src="${s.video}" type="video/mp4">
-                  </video>
-                </div>
+    .map((s, idx) => `
+      <article class="service-row ${idx === 1 ? "is-open" : ""}">
+        <button type="button" class="service-trigger" aria-expanded="${idx === 1}">
+          <span class="service-head-left">
+            <span class="service-icon" aria-hidden="true">${s.icon}</span>
+            <span class="service-name">${s.title}</span>
+            <span class="service-tag">${s.tag}</span>
+          </span>
+          <span class="service-arrow">↗</span>
+        </button>
+        <div class="service-panel">
+          <div class="service-panel-inner">
+            <div class="service-body">
+              <div>
+                <p class="service-desc">${s.desc}</p>
+                <ul class="service-bullets">${s.bullets.map(b => `<li>${b}</li>`).join("")}</ul>
+                <div class="chip-row">${s.chips.map(c => `<span class="chip">${c}</span>`).join("")}</div>
+                <div class="service-stat">${s.stat}</div>
+              </div>
+              <div class="service-preview">
+                <img class="video-poster" src="${s.poster}" alt="${s.title}">
+                <video autoplay muted loop playsinline preload="metadata">
+                  <source src="${s.video}" type="video/mp4">
+                </video>
               </div>
             </div>
           </div>
-        </article>
-      `;
-    })
+        </div>
+      </article>
+    `)
     .join("");
 
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const rows = container.querySelectorAll(".service-row");
   rows.forEach((row) => {
-    if (!isTouchOnly) {
-      row.addEventListener("mouseenter", () => {
-        rows.forEach((r) => {
-          r.classList.remove("is-open");
-          r.querySelector(".service-trigger").setAttribute("aria-expanded", "false");
-        });
-      });
+    if (canHover) {
+      row.addEventListener("mouseenter", () => rows.forEach(r => r.classList.remove("is-open")));
     }
     row.querySelector(".service-trigger").addEventListener("click", () => {
       const wasOpen = row.classList.contains("is-open");
-      rows.forEach((r) => {
-        r.classList.remove("is-open");
-        r.querySelector(".service-trigger").setAttribute("aria-expanded", "false");
-      });
-      if (!wasOpen) {
-        row.classList.add("is-open");
-        row.querySelector(".service-trigger").setAttribute("aria-expanded", "true");
-      }
+      rows.forEach(r => r.classList.remove("is-open"));
+      if (!wasOpen) row.classList.add("is-open");
     });
   });
 }
 
-// ── 4. RENDER OUR WORK & PHOTOSHOOTS ──
+// ── 4. RENDER OUR WORK & PHOTOSHOOTS (ALWAYS INFINITE LOOP) ──
 function renderWork(activeFilter = "all") {
   const filtersEl = document.getElementById("workFilters");
   const trackEl = document.getElementById("workTrack");
@@ -261,7 +248,7 @@ function renderPhotoshoots() {
   shootMarqueeCtrl.reset();
 }
 
-// ── 5. RENDER BRANDS ──
+// ── 5. RENDER BRANDS (3 SLOW ROWS + SEAMLESS DOG) ──
 function renderBrands() {
   document.getElementById("statsCounters").innerHTML = DATA.stats
     .map(st => `
@@ -283,19 +270,29 @@ function renderBrands() {
     </div>
   `;
 
+  const rowDirs = ["dir-left", "dir-right", "dir-left-slow"];
   document.getElementById("brandsMarquee").innerHTML = DATA.brandRows
     .map((row, idx) => {
-      const doubled = [...row, ...row, ...row, ...row];
+      const looped = [...row, ...row];
+      const dirClass = rowDirs[idx % rowDirs.length];
       return `
-        <div class="brand-marquee-row ${idx === 0 ? "dir-left" : "dir-right"}">
-          ${doubled.map(b => `<div class="brand-item">${b.name}</div>`).join("")}
+        <div class="brand-marquee-row ${dirClass}">
+          ${looped
+            .map(b =>
+              b.logo
+                ? `<div class="brand-logo-tile ${b.dark ? "is-dark" : ""}" style="background:${b.bg || "#ffffff"}" title="${b.name}">
+                     <img src="${encodeURI(b.logo)}" alt="${b.name}" loading="eager" decoding="async" />
+                   </div>`
+                : `<div class="brand-item">${b.name}</div>`
+            )
+            .join("")}
         </div>
       `;
     })
     .join("");
 }
 
-// ── 6. RENDER CREATORS & CREATIVE MOBILE-SAFE CLIENT VOICES ──
+// ── 6. RENDER CREATORS + MOBILE-SAFE CLIENT QUOTE BAR ──
 function renderCreators(activeNiche = "All") {
   const filtersEl = document.getElementById("creatorFilters");
   const trackEl = document.getElementById("creatorsTrack");
@@ -353,55 +350,51 @@ function renderCreators(activeNiche = "All") {
 }
 
 function initQuoteBar() {
-  const card = document.getElementById("clientQuoteBar");
+  const mount = document.getElementById("clientQuoteBar");
+  const list = DATA.testimonials;
   let idx = 0;
   let timer = null;
 
   const draw = () => {
-    const t = DATA.testimonials[idx];
-    card.innerHTML = `
-      <div class="quote-body">
-        <p class="quote-text">${t.quote}</p>
-        <div class="quote-meta-row">
-          <span class="quote-author">${t.author}</span>
-          <div class="quote-controls">
-            <div class="quote-dots">
-              ${DATA.testimonials.map((_, i) => `<button type="button" class="quote-dot ${i === idx ? "active" : ""}" data-q="${i}" aria-label="Review ${i + 1}"></button>`).join("")}
+    const t = list[idx];
+    mount.innerHTML = `
+      <div class="quote-card" id="quoteCardEl">
+        <div class="quote-body">
+          <p class="quote-text">${t.quote}</p>
+          <div class="quote-meta-row">
+            <span class="quote-author">${t.author}</span>
+            <div class="quote-controls">
+              <div class="quote-dots">
+                ${list.map((_, i) => `<button type="button" class="quote-dot ${i === idx ? "active" : ""}" data-dot="${i}" aria-label="Quote ${i + 1}"></button>`).join("")}
+              </div>
+              <button type="button" class="quote-nav-btn" id="quotePrevBtn" aria-label="Previous Quote">←</button>
+              <button type="button" class="quote-nav-btn" id="quoteNextBtn" aria-label="Next Quote">→</button>
             </div>
-            <button type="button" class="quote-nav-btn" id="qPrev" aria-label="Previous Review">←</button>
-            <button type="button" class="quote-nav-btn" id="qNext" aria-label="Next Review">→</button>
           </div>
         </div>
       </div>
     `;
 
-    card.querySelectorAll(".quote-dot").forEach((dot) => {
-      dot.addEventListener("click", () => goTo(Number(dot.dataset.q)));
+    mount.querySelectorAll("[data-dot]").forEach((dot) => {
+      dot.addEventListener("click", () => goTo(Number(dot.dataset.dot)));
     });
-    card.querySelector("#qPrev").addEventListener("click", () => goTo((idx - 1 + DATA.testimonials.length) % DATA.testimonials.length));
-    card.querySelector("#qNext").addEventListener("click", () => goTo((idx + 1) % DATA.testimonials.length));
+    document.getElementById("quotePrevBtn").addEventListener("click", () => goTo((idx - 1 + list.length) % list.length));
+    document.getElementById("quoteNextBtn").addEventListener("click", () => goTo((idx + 1) % list.length));
   };
 
   const goTo = (nextIdx) => {
-    card.classList.add("is-fading");
+    const card = document.getElementById("quoteCardEl");
+    if (card) card.classList.add("is-fading");
+    clearInterval(timer);
     setTimeout(() => {
       idx = nextIdx;
       draw();
-      card.classList.remove("is-fading");
-    }, 260);
-    restartTimer();
+      timer = setInterval(() => goTo((idx + 1) % list.length), 5500);
+    }, 280);
   };
-
-  const restartTimer = () => {
-    clearInterval(timer);
-    timer = setInterval(() => goTo((idx + 1) % DATA.testimonials.length), 5200);
-  };
-
-  card.addEventListener("mouseenter", () => clearInterval(timer));
-  card.addEventListener("mouseleave", restartTimer);
 
   draw();
-  restartTimer();
+  timer = setInterval(() => goTo((idx + 1) % list.length), 5500);
 }
 
 // ── 7. CONTACT, WEB3FORMS, WHATSAPP & SPOTLIGHT ──
@@ -460,7 +453,8 @@ function openCaseModal(type, item) {
   const infoPane = document.getElementById("caseInfoPane");
 
   if (type === "video") {
-    mediaPane.innerHTML = `<video controls autoplay playsinline><source src="${item.video}" type="video/mp4"></video>`;
+    const posterAttr = item.poster ? `poster="${item.poster}"` : "";
+    mediaPane.innerHTML = `<video controls autoplay playsinline ${posterAttr}><source src="${item.video}" type="video/mp4"></video>`;
   } else {
     mediaPane.innerHTML = `
       <img src="${item.gallery[0]}" id="activeGalleryImg" alt="${item.title}">
@@ -478,11 +472,11 @@ function openCaseModal(type, item) {
   }
 
   infoPane.innerHTML = `
-    <div class="case-client">${item.client}</div>
+    <span class="case-client">${item.client}</span>
     <h3 class="case-title">${item.title}</h3>
-    <div class="case-metrics">${item.metrics}</div>
     <p class="case-brief">${item.brief}</p>
-    <div class="case-scope"><strong>Production Scope:</strong> ${item.scope}</div>
+    <div class="case-scope"><strong>Scope:</strong> ${item.scope}</div>
+    <div class="case-metrics">${item.metrics}</div>
     <button type="button" class="btn btn-primary" id="bookSimilarBtn">Book Similar Project →</button>
   `;
 
@@ -525,21 +519,10 @@ heroPortal.addEventListener("keydown", (e) => {
 });
 document.getElementById("watchShowreelBtn").addEventListener("click", () => openCaseModal("video", DATA.showreelCase));
 
-// ── 9. SAFARI-SAFE VIDEO AUTOPLAY, SCROLL PROGRESS & WEIGHTED MOTION ──
+// ── 9. VIEWPORT AUTOPLAY (SAFARI-SAFE), SCROLL PROGRESS & WEIGHTED MOTION ──
 let videoObserver = null;
 function observeVideos() {
   if (videoObserver) videoObserver.disconnect();
-
-  document.querySelectorAll("video").forEach((v) => {
-    v.muted = true;
-    v.defaultMuted = true;
-    v.playsInline = true;
-    if (!v.dataset.bound) {
-      v.dataset.bound = "1";
-      v.addEventListener("playing", () => v.classList.add("is-playing"));
-    }
-  });
-
   videoObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) entry.target.play().catch(() => {});
@@ -547,7 +530,17 @@ function observeVideos() {
     });
   }, { threshold: 0.15 });
 
-  document.querySelectorAll("video").forEach((v) => videoObserver.observe(v));
+  document.querySelectorAll("video").forEach((v) => {
+    v.muted = true;
+    v.defaultMuted = true;
+    v.playsInline = true;
+    if (!v.dataset.safariBound) {
+      v.dataset.safariBound = "1";
+      v.addEventListener("playing", () => v.classList.add("is-playing"));
+      v.addEventListener("error", () => v.classList.remove("is-playing"), true);
+    }
+    videoObserver.observe(v);
+  });
 }
 
 function scrollToSection(selector) {
