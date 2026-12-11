@@ -5,6 +5,7 @@ window.MIND_MOJITO_DATA = {
     brief: "A rapid-fire highlight reel spanning arena tours, 4K broadcast podcasts, commercial DVCs, and cultural IPs.",
     scope: "4K Multi-Cam · Arena Soundboard · DaVinci Color · Motion Design",
     metrics: "120M+ Cumulative Views · 45+ Campaigns",
+    poster: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=1200&auto=format&fit=crop&q=80",
     video: "https://assets.mixkit.co/videos/preview/mixkit-concert-crowd-raising-hands-under-colorful-stage-lights-42589-large.mp4"
   },
 
@@ -219,16 +220,30 @@ window.MIND_MOJITO_DATA = {
 
   brandRows: [
     [
-      { name: "POND'S" },
-      { name: "AJIO" },
-      { name: "IKEA" },
-      { name: "asianpaints" }
+      { name: "AWS", logo: "assets/images/brands/AWS Logo with Orange Smile.png", bg: "#ffffff" },
+      { name: "Hyundai", logo: "assets/images/brands/Hyundai Chrome Emblem and Wordmark-2.png", bg: "#ffffff" },
+      { name: "Nykaa", logo: "assets/images/brands/Bold Pink NYKAA Logo.png", bg: "#ffffff" },
+      { name: "KIA", logo: "assets/images/brands/Modern Red KIA Logo.png", bg: "#ffffff" },
+      { name: "Gemini Enterprise", logo: "assets/images/brands/Gemini Enterprise on Dark Background.png", bg: "#05070b", dark: true },
+      { name: "Chupa Chups", logo: "assets/images/brands/Chupa Chups Yellow Flower Logo.png", bg: "#ffffff" },
+      { name: "DT Zone", logo: "assets/images/brands/DT Zone Monogram Logo.png", bg: "#ffffff" }
     ],
     [
-      { name: "zomato" },
-      { name: "boAt" },
-      { name: "Sprite" },
-      { name: "fastrack" }
+      { name: "Samsung", logo: "assets/images/brands/Samsung Logo on White Background.png", bg: "#ffffff" },
+      { name: "Tata Tiago", logo: "assets/images/brands/Bold Tata Tiago Wordmark.png", bg: "#ffffff" },
+      { name: "MG Motor", logo: "assets/images/brands/Bold MG Octagonal Emblem.png", bg: "#ffffff" },
+      { name: "COD HIVE", logo: "assets/images/brands/COD HIVE_ Stacked by Redington.png", bg: "#040805", dark: true },
+      { name: "DAAWAT", logo: "assets/images/brands/DAAWAT Finest Blue Gold Logo.png", bg: "#ffffff" },
+      { name: "Fever FM", logo: "assets/images/brands/Fever Wi-Fi Gradient Logo.png", bg: "#ffffff" },
+      { name: "Zappfresh", logo: "assets/images/brands/Zappfresh Red Wordmark Logo.png", bg: "#ffffff" }
+    ],
+    [
+      { name: "HT Media", logo: "assets/images/brands/HT Media Limited Corporate Logo.png", bg: "#ffffff" },
+      { name: "Patanjali", logo: "assets/images/brands/Patanjali Logo with Dynamic Swooshes.png", bg: "#ffffff" },
+      { name: "Shiv Parvati Gemstones", logo: "assets/images/brands/Shiv Parvati Gemstones Logo.png", bg: "#2d0c4e", dark: true },
+      { name: "DeVANS Six Fields", logo: "assets/images/brands/DeVANS Six Fields Typography Logo.png", bg: "#f5efe4" },
+      { name: "JS Solitaire", logo: "assets/images/brands/JS Solitaire Monogram Logo.png", bg: "#f7f3eb" },
+      { name: "Valplast", logo: "assets/images/brands/Valplast Red V Emblem Logo.png", bg: "#ffffff" }
     ]
   ],
 

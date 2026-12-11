@@ -178,7 +178,7 @@ video.is-playing { opacity: 1; }
 .service-stat { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--yellow); letter-spacing: 0.06em; }
 .service-preview { position: relative; width: 100%; border-radius: 14px; overflow: hidden; aspect-ratio: 16 / 9; border: 1px solid var(--hairline); background: #000; }
 
-/* Desktop pointer hover ONLY (never traps mobile taps) */
+/* Desktop pointer hover ONLY */
 @media (hover: hover) and (pointer: fine) {
   .service-row:hover { background: var(--surface-elevated); }
   .service-row:hover .service-icon { background: var(--yellow); color: #000; border-color: var(--yellow); }
@@ -244,7 +244,7 @@ video.is-playing { opacity: 1; }
 .shoot-title { font-weight: 700; font-size: 1.18rem; letter-spacing: -0.02em; }
 .shoot-meta { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); }
 
-/* ── 04 // BRAND COLLABORATIONS (SEAMLESS 48% RADIAL MASK DOG GRAPHIC) ── */
+/* ── 04 // BRAND COLLABORATIONS (3 SLOW ROWS + SEAMLESS DOG) ── */
 .brands-layout { display: grid; grid-template-columns: 0.95fr 0.85fr 1.35fr; gap: 40px; align-items: center; }
 .stats-pair { display: flex; gap: 42px; margin: 28px 0 12px; }
 .stat-num { font-weight: 800; font-size: clamp(2.8rem, 4.4vw, 4rem); color: var(--yellow); letter-spacing: -0.04em; line-height: 1; }
@@ -279,24 +279,49 @@ video.is-playing { opacity: 1; }
 
 .brands-wall-wrap { min-width: 0; }
 .brands-marquee-stack {
-  display: grid; gap: 34px; overflow: hidden; padding: 14px 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  position: relative;
+  display: grid; gap: 20px; overflow: hidden; padding: 14px 0;
 }
-.brand-marquee-row { display: flex; width: max-content; gap: 58px; align-items: center; }
-.brand-marquee-row.dir-left { animation: brandLeft 20s linear infinite; }
-.brand-marquee-row.dir-right { animation: brandRight 22s linear infinite; }
-.brand-marquee-row:hover { animation-play-state: paused; }
+.brands-marquee-stack::before,
+.brands-marquee-stack::after {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 26px; z-index: 2; pointer-events: none;
+}
+.brands-marquee-stack::before { left: 0; background: linear-gradient(90deg, var(--surface) 0%, transparent 100%); }
+.brands-marquee-stack::after { right: 0; background: linear-gradient(270deg, var(--surface) 0%, transparent 100%); }
+
+.brand-marquee-row { display: flex; width: max-content; gap: 22px; align-items: center; will-change: transform; }
+.brand-marquee-row.dir-left { animation: brandLeft 70s linear infinite; }
+.brand-marquee-row.dir-right { animation: brandRight 78s linear infinite; }
+.brand-marquee-row.dir-left-slow { animation: brandLeft 66s linear infinite; }
 @keyframes brandLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes brandRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
+.brand-logo-tile {
+  width: 196px; height: 104px; flex-shrink: 0; border-radius: 14px; padding: 14px 20px;
+  display: flex; align-items: center; justify-content: center; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s var(--ease-apple), border-color 0.3s, box-shadow 0.35s;
+}
+.brand-logo-tile.is-dark {
+  padding: 14px 18px;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.brand-logo-tile img {
+  max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block;
+}
+.brand-logo-tile:hover {
+  transform: translateY(-3px) scale(1.04);
+  border-color: var(--yellow);
+  box-shadow: 0 14px 30px rgba(255, 230, 0, 0.14);
+}
 .brand-item {
   font-weight: 800; font-size: 2.3rem; letter-spacing: -0.03em; white-space: nowrap;
-  color: rgba(255, 255, 255, 0.72); border: none; background: transparent; transition: color 0.3s, transform 0.3s var(--ease-apple); padding: 6px 2px;
+  color: rgba(255, 255, 255, 0.72); padding: 6px 2px;
 }
-.brand-item:hover { color: var(--yellow); transform: scale(1.06); }
 
-/* ── 05 // CREATORS & MOBILE-SAFE CLIENT VOICES CARD ── */
+/* ── 05 // CREATORS & CLIENT VOICES ── */
 .creator-card { flex: 0 0 295px; width: 295px; cursor: pointer; display: flex; flex-direction: column; gap: 14px; transition: opacity 0.45s var(--ease-apple), transform 0.5s var(--ease-apple); }
 .creator-media {
   position: relative; width: 100%; height: 390px; flex-shrink: 0; border-radius: 16px; overflow: hidden;
@@ -434,6 +459,8 @@ video.is-playing { opacity: 1; }
   .shoot-media { height: 320px; }
   .creator-card { flex: 0 0 70vw; width: 70vw; }
   .creator-media { height: 320px; }
+  .brand-marquee-row { gap: 14px; }
+  .brand-logo-tile { width: 152px; height: 82px; padding: 10px 14px; border-radius: 12px; }
   .brand-item { font-size: 1.75rem; }
   .quote-card { padding: 20px 18px; }
   .form-row-2 { grid-template-columns: 1fr; }
